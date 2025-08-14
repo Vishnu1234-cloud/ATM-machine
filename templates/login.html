@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ATM Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>Welcome to ATM</h2>
+
+    {% if blocked %}
+        <p class="error">❌ Card Blocked due to 3 incorrect PIN attempts.</p>
+        <a href="{{ url_for('reset') }}">🔁 Try Again</a>
+    {% else %}
+        <form method="POST">
+            <input type="password" name="pin" placeholder="Enter your PIN" required><br>
+            <button type="submit">Login</button>
+        </form>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+            <p>Attempts: {{ attempts }} / 3</p>
+        {% endif %}
+    {% endif %}
+</body>
+</html>
